@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WARCRAFT — новогодний сервер Minecraft</title>
+<meta name="description" content="Как зайти на сервер WARCRAFT: с телефона, планшета, компьютера и MacBook.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="WARCRAFT — новогодний сервер Minecraft">
+<meta property="og:description" content="Нажми — и сразу зайдёшь на сервер с телефона. Тут же адреса для компьютера и MacBook.">
+<meta property="og:image" content="https://vamshopkz.github.io/warcraft/img/spawn1.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1530">
+<style>
+  :root {
+    --bg: #0b1530; --card: #13204a; --line: #24356c; --text: #eef3ff; --muted: #a9b6dc;
+    --gold: #ffcf4a; --red: #e0453a; --green: #2fbf71;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text); background: var(--bg);
+    background-image: radial-gradient(1200px 500px at 50% -120px, #23407f 0%, transparent 70%);
+    min-height: 100vh; overflow-x: hidden;
+  }
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 22px 16px 40px; }
+  header { text-align: center; margin-bottom: 18px; }
+  .title {
+    font-weight: 900; letter-spacing: 3px; font-size: clamp(40px, 13vw, 64px); line-height: 1; margin: 6px 0 8px;
+    color: var(--gold); text-shadow: 0 3px 0 #b07a10, 0 6px 18px rgba(255, 190, 40, .35);
+  }
+  .sub { color: var(--muted); margin: 0; }
+  .hero { border-radius: 16px; overflow: hidden; border: 2px solid var(--line); margin: 16px 0 18px; aspect-ratio: 4 / 3; background: #1b2b5c; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px; margin: 14px 0; }
+  .card h2 { font-size: 19px; margin: 0 0 4px; }
+  .card .hint { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .big {
+    display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
+    font-size: 19px; font-weight: 800; color: #fff; padding: 17px 14px; border-radius: 14px; border: 0;
+    background: linear-gradient(180deg, #3ad07f, #22a75e); box-shadow: 0 4px 0 #157741;
+  }
+  .big.alt { margin-top: 12px; font-size: 17px; padding: 14px; background: linear-gradient(180deg, #3e5ab0, #2c4590); box-shadow: 0 4px 0 #1c2f66; }
+  .big:active { transform: translateY(3px); box-shadow: 0 1px 0 #157741; }
+  .row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .label { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .value {
+    flex: 1; min-width: 0; font: 600 17px/1.3 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere;
+    background: #0c1838; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
+  }
+  .copy {
+    flex: none; border: 0; border-radius: 10px; padding: 12px 14px; font-weight: 700; font-size: 15px; cursor: pointer;
+    background: var(--gold); color: #3a2a00; min-width: 104px;
+  }
+  .copy.ok { background: var(--green); color: #fff; }
+  ol { margin: 12px 0 0; padding-left: 22px; }
+  ol li { margin: 4px 0; }
+  .note { color: var(--muted); font-size: 14px; text-align: center; margin-top: 22px; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #0c1838; border: 1px solid var(--line);
+    padding: 10px 14px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .2s; z-index: 5; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<canvas class="snow" id="snow"></canvas>
+<div class="wrap">
+  <header>
+    <div class="sub">Новогодний сервер Minecraft</div>
+    <div class="title">WARCRAFT</div>
+    <p class="sub">30 грифов · квесты у Джамшута · аукцион · киты</p>
+  </header>
+
+  <div class="hero"><img src="img/spawn1.jpg" alt="Новогодний спавн WARCRAFT"></div>
+
+  <section class="card">
+    <h2>Телефон или планшет</h2>
+    <p class="hint">Minecraft (Bedrock). Открой эту страницу на телефоне, где стоит игра.</p>
+    <a class="big" id="playBtn" href="minecraft://connect/?serverUrl=cried-showdown.tun.ply.gg&amp;serverPort=19132">Сразу зайти на сервер</a>
+    <a class="big alt" id="addBtn" href="minecraft://?addExternalServer=WARCRAFT|cried-showdown.tun.ply.gg:19132">Добавить сервер в список</a>
+    <div class="label">Если кнопка не сработала — впиши вручную: «Играть» → «Серверы» → «Добавить сервер»</div>
+    <div class="label">Адрес сервера</div>
+    <div class="row"><div class="value">cried-showdown.<wbr>tun.ply.gg</div><button class="copy" data-copy="cried-showdown.tun.ply.gg">Копировать</button></div>
+    <div class="label">Порт</div>
+    <div class="row"><div class="value">19132</div><button class="copy" data-copy="19132">Копировать</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Компьютер или MacBook</h2>
+    <p class="hint">Minecraft: Java Edition.</p>
+    <div class="label">Адрес сервера</div>
+    <div class="row"><div class="value">cried-mri.<wbr>tun.ply.gg</div><button class="copy" data-copy="cried-mri.tun.ply.gg">Копировать</button></div>
+    <ol>
+      <li>«Сетевая игра» → «Добавить сервер».</li>
+      <li>В «Адрес сервера» вставь адрес выше.</li>
+      <li>«Готово» → выбери WARCRAFT → «Подключиться».</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Что внутри</h2>
+    <p class="hint">Встань на светящийся квадрат — попадёшь ко второму спавну с драконами. Нажми на Джамшута и выбери гриф.</p>
+    <div class="gallery">
+      <img src="img/spawn2.jpg" alt="Спавн 2 с Джамшутом">
+      <img src="img/elka.jpg" alt="Ёлка и снеговик">
+    </div>
+  </section>
+
+  <p class="note">Сервер работает, когда включён компьютер хозяина. Не пускает? Напиши ему.</p>
+</div>
+<div class="toast" id="toast">Скопировано</div>
+<script>
+  // Android: через intent — если игры нет, откроется Google Play
+  (function () {
+    var btn = document.getElementById('addBtn');
+    if (/Android/i.test(navigator.userAgent)) {
+      btn.href = 'intent://?addExternalServer=WARCRAFT|cried-showdown.tun.ply.gg:19132' +
+        '#Intent;scheme=minecraft;package=com.mojang.minecraftpe;end';
+      document.getElementById('playBtn').href = 'intent://connect/?serverUrl=cried-showdown.tun.ply.gg&serverPort=19132' +
+        '#Intent;scheme=minecraft;package=com.mojang.minecraftpe;end';
+    }
+  })();
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+      try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); }
+      document.body.removeChild(t);
+    });
+  }
+  var toast = document.getElementById('toast'), toastTimer;
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(b.dataset.copy).then(function () {
+        b.textContent = 'Готово'; b.classList.add('ok');
+        toast.classList.add('on'); clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('on'); }, 1400);
+        setTimeout(function () { b.textContent = 'Копировать'; b.classList.remove('ok'); }, 1600);
+      });
+    });
+  });
+
+  // снег
+  (function () {
+    var c = document.getElementById('snow'), x = c.getContext('2d'), flakes = [], w, h;
+    function size() { w = c.width = innerWidth; h = c.height = innerHeight; }
+    size(); addEventListener('resize', size);
+    for (var i = 0; i < 70; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.4, s: .3 + Math.random() * .9, d: Math.random() * 6 });
+    (function tick() {
+      x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.8)';
+      flakes.forEach(function (f) {
+        f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .3;
+        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+        x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
+      });
+      requestAnimationFrame(tick);
+    })();
+  })();
+</script>
+</body>
+</html>

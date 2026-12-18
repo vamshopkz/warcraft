@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Играть на WARCRAFT</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Играть на WARCRAFT">
+<meta property="og:description" content="Нажми — откроется Minecraft и сразу зайдёт на сервер WARCRAFT.">
+<meta property="og:image" content="https://vamshopkz.github.io/warcraft/img/spawn2.jpg">
+<meta name="theme-color" content="#0b1530">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #eef3ff;
+    background: #0b1530; background-image: radial-gradient(900px 420px at 50% -80px, #23407f 0%, transparent 70%);
+  }
+  .box { width: 100%; max-width: 440px; padding: 24px 18px; text-align: center; }
+  .title { font-weight: 900; letter-spacing: 3px; font-size: clamp(40px, 13vw, 60px); line-height: 1; margin: 4px 0 18px;
+    color: #ffcf4a; text-shadow: 0 3px 0 #b07a10, 0 6px 18px rgba(255, 190, 40, .35); }
+  .status { color: #a9b6dc; margin: 0 0 18px; min-height: 44px; }
+  .big { display: block; text-decoration: none; font-size: 21px; font-weight: 800; color: #fff; padding: 19px 14px; border-radius: 14px;
+    background: linear-gradient(180deg, #3ad07f, #22a75e); box-shadow: 0 4px 0 #157741; }
+  .big:active { transform: translateY(3px); box-shadow: 0 1px 0 #157741; }
+  .small { display: block; margin-top: 14px; color: #ffcf4a; font-weight: 600; text-decoration: none; }
+  .hint { color: #a9b6dc; font-size: 14px; margin-top: 22px; text-align: left; background: #13204a; border: 1px solid #24356c; border-radius: 14px; padding: 14px; }
+  .hint b { color: #eef3ff; }
+  .hint p { margin: 0 0 8px; } .hint p:last-child { margin: 0; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="title">WARCRAFT</div>
+  <p class="status" id="status">Открываю Minecraft…</p>
+  <a class="big" id="go" href="minecraft://connect/?serverUrl=cried-showdown.tun.ply.gg&amp;serverPort=19132">Играть на сервере</a>
+  <a class="small" href="../">Все способы зайти и адреса</a>
+  <div class="hint">
+    <p><b>Для телефона и планшета.</b> Если Minecraft не открылся — нажми зелёную кнопку.</p>
+    <p>Открыл из WhatsApp и ничего не происходит? Нажми «⋮» или «Поделиться» → «Открыть в браузере» и нажми кнопку там.</p>
+    <p>На компьютере и MacBook так нельзя — там адрес вписывают в игре: <b>cried-mri.tun.ply.gg</b></p>
+  </div>
+</div>
+<script>
+  var HOST = 'cried-showdown.tun.ply.gg', PORT = '19132';
+  var ua = navigator.userAgent, android = /Android/i.test(ua), mobile = android || /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var url = android
+    ? 'intent://connect/?serverUrl=' + HOST + '&serverPort=' + PORT + '#Intent;scheme=minecraft;package=com.mojang.minecraftpe;end'
+    : 'minecraft://connect/?serverUrl=' + HOST + '&serverPort=' + PORT;
+  var go = document.getElementById('go'), status = document.getElementById('status');
+  go.href = url;
+  if (mobile) {
+    setTimeout(function () { location.href = url; }, 400);
+    setTimeout(function () { status.textContent = 'Если игра не открылась — нажми кнопку ниже.'; }, 2500);
+  } else {
+    status.textContent = 'Эта ссылка — для телефона или планшета с Minecraft.';
+  }
+</script>
+</body>
+</html>
